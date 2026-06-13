@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STUDIO NOVA — Web Designer Portfolio</title>
+  <meta name="description" content="Portfolio of a web designer, presented as a book you open by scrolling." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Apply saved theme before first paint (no flash) -->
+  <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.add("light");}catch(e){}</script>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+
+  <!-- Theme toggle lives outside the book -->
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme" aria-pressed="false">
+    <span class="theme-toggle__icon" aria-hidden="true">☀</span>
+    <span class="theme-toggle__label">Light</span>
+  </button>
+
+  <div class="scene" id="scene">
+    <div class="book" id="book">
+
+      <!-- Static left inside-cover (sits under flipped leaves) -->
+      <div class="page page--left-base" aria-hidden="true">
+        <div class="page__inner page__inner--spine"></div>
+      </div>
+
+      <!-- Static right base page: revealed when every leaf is flipped -->
+      <div class="page page--right-base">
+        <section class="face face--contact-form" id="contact">
+          <p class="kicker">07 — Contact</p>
+          <h2 class="face__title">Let's<br>build it.</h2>
+          <form class="contact-form" onsubmit="return false">
+            <label>Name<input type="text" placeholder="Your name" /></label>
+            <label>Email<input type="email" placeholder="you@studio.com" /></label>
+            <label>Message<textarea rows="3" placeholder="Tell me about the project…"></textarea></label>
+            <button type="submit" class="btn">Send message →</button>
+          </form>
+          <footer class="face__footer">
+            <span>© 2026 Studio Nova</span>
+            <nav class="socials">
+              <a href="#">Dribbble</a><a href="#">Behance</a><a href="#">LinkedIn</a>
+            </nav>
+          </footer>
+        </section>
+      </div>
+
+      <!-- Leaf 0: Cover (front) → Hero (back) -->
+      <article class="leaf" data-index="0">
+        <div class="leaf__face leaf__face--front">
+          <section class="face face--cover">
+            <p class="kicker">Portfolio · 2026</p>
+            <h1 class="cover__name">STUDIO<br>NOVA</h1>
+            <p class="cover__role">Web Designer &amp; Interaction Artist</p>
+            <div class="scroll-hint"><span>Scroll to open</span><i class="arrow">↓</i></div>
+          </section>
+        </div>
+        <div class="leaf__face leaf__face--back">
+          <section class="face face--hero">
+            <p class="kicker">Hello</p>
+            <h2 class="hero__title">I craft <em>bold</em> digital experiences.</h2>
+            <p class="hero__lead">Designer focused on motion, type and interfaces that feel alive. Currently open to select freelance collaborations.</p>
+          </section>
+        </div>
+      </article>
+
+      <!-- Leaf 1: About (front) → Services (back) -->
+      <article class="leaf" data-index="1">
+        <div class="leaf__face leaf__face--front">
+          <section class="face face--about" id="about">
+            <p class="kicker">01 — About</p>
+            <h2 class="face__title">About</h2>
+            <p class="face__body">Lorem ipsum dolor sit amet, consectetur adipiscing elit. For eight years I've designed interfaces for startups and studios — turning rough ideas into sharp, usable products.</p>
+            <ul class="skill-list">
+              <li>UI / UX Design</li>
+              <li>Design Systems</li>
+              <li>Motion &amp; Interaction</li>
+              <li>Webflow / Front-end</li>
+            </ul>
+          </section>
+        </div>
+        <div class="leaf__face leaf__face--back">
+          <section class="face face--services" id="services">
+            <p class="kicker">02 — Services</p>
+            <h2 class="face__title">What I<br>do</h2>
+            <div class="services">
+              <div class="service"><span class="service__no">01</span><strong>UI / UX Design</strong><em>End-to-end product interfaces, from wireframe to polish.</em></div>
+              <div class="service"><span class="service__no">02</span><strong>Brand Identity</strong><em>Logos, type systems and visual language that stick.</em></div>
+              <div class="service"><span class="service__no">03</span><strong>Webflow Build</strong><em>Pixel-true, responsive sites shipped and CMS-ready.</em></div>
+              <div class="service"><span class="service__no">04</span><strong>Motion &amp; Interaction</strong><em>Micro-interactions and scroll stories that feel alive.</em></div>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <!-- Leaf 2: Work intro (front) → Projects grid (back) -->
+      <article class="leaf" data-index="2">
+        <div class="leaf__face leaf__face--front">
+          <section class="face face--projects-intro">
+            <p class="kicker">03 — Work</p>
+            <h2 class="face__title">Selected<br>Work</h2>
+            <p class="face__body">A few projects I'm proud of. Each one a problem solved with restraint and a little boldness.</p>
+          </section>
+        </div>
+        <div class="leaf__face leaf__face--back">
+          <section class="face face--projects" id="work">
+            <p class="kicker">03 — Work</p>
+            <div class="projects">
+              <a class="project" href="#" style="--c:#7c3aed">
+                <span class="project__thumb"></span>
+                <span class="project__meta"><strong>Aurora</strong><em>Fintech app</em></span>
+              </a>
+              <a class="project" href="#" style="--c:#06b6d4">
+                <span class="project__thumb"></span>
+                <span class="project__meta"><strong>Bloom</strong><em>Brand site</em></span>
+              </a>
+              <a class="project" href="#" style="--c:#f43f5e">
+                <span class="project__thumb"></span>
+                <span class="project__meta"><strong>Pulse</strong><em>Music platform</em></span>
+              </a>
+              <a class="project" href="#" style="--c:#84cc16">
+                <span class="project__thumb"></span>
+                <span class="project__meta"><strong>Nimbus</strong><em>Dashboard</em></span>
+              </a>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <!-- Leaf 3: Experience / Timeline (front) → Awards & Stats (back) -->
+      <article class="leaf" data-index="3">
+        <div class="leaf__face leaf__face--front">
+          <section class="face face--experience" id="experience">
+            <p class="kicker">04 — Journey</p>
+            <h2 class="face__title">Experience</h2>
+            <ol class="timeline">
+              <li><span class="timeline__year">2023 — now</span><strong>Independent Designer</strong><em>Freelance &amp; studio collaborations</em></li>
+              <li><span class="timeline__year">2020 — 23</span><strong>Lead Product Designer</strong><em>Aurora Labs</em></li>
+              <li><span class="timeline__year">2018 — 20</span><strong>Product Designer</strong><em>Bloom Studio</em></li>
+              <li><span class="timeline__year">2016 — 18</span><strong>Junior Designer</strong><em>Pixel &amp; Co.</em></li>
+            </ol>
+          </section>
+        </div>
+        <div class="leaf__face leaf__face--back">
+          <section class="face face--awards" id="awards">
+            <p class="kicker">05 — Recognition</p>
+            <h2 class="face__title">By the<br>numbers</h2>
+            <div class="stats">
+              <div class="stat"><b>120+</b><span>Projects shipped</span></div>
+              <div class="stat"><b>60</b><span>Happy clients</span></div>
+              <div class="stat"><b>8</b><span>Years designing</span></div>
+              <div class="stat"><b>14</b><span>Awards won</span></div>
+            </div>
+            <ul class="awards">
+              <li>Awwwards · Site of the Day</li>
+              <li>CSS Design Awards · Best UI</li>
+              <li>FWA · Site of the Day</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <!-- Leaf 4: Testimonials (front) → Contact intro (back) -->
+      <article class="leaf" data-index="4">
+        <div class="leaf__face leaf__face--front">
+          <section class="face face--testimonials" id="testimonials">
+            <p class="kicker">06 — Words</p>
+            <h2 class="face__title">Kind<br>words</h2>
+            <figure class="quote">
+              <blockquote>“Easily the most thoughtful designer we've worked with. Shipped fast and made it beautiful.”</blockquote>
+              <figcaption><strong>Mara Vance</strong><em>CEO, Aurora Labs</em></figcaption>
+            </figure>
+            <figure class="quote">
+              <blockquote>“Turned a vague brief into a brand we're proud of. A real partner.”</blockquote>
+              <figcaption><strong>Leo Park</strong><em>Founder, Bloom</em></figcaption>
+            </figure>
+          </section>
+        </div>
+        <div class="leaf__face leaf__face--back">
+          <section class="face face--contact-intro">
+            <p class="kicker">07 — Contact</p>
+            <h2 class="face__title">Got a<br>project?</h2>
+            <p class="face__body">I reply within a day. Use the form on the right, or reach out on any of the socials below.</p>
+          </section>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="scene__hint" id="sceneHint">scroll ↓</p>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
